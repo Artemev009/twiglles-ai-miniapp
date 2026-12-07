@@ -1,0 +1,528 @@
+:root{--bg:#090910;--panel:#171722;--panel2:#202033;--line:#302d46;--text:#f7f5ff;--muted:#a19db4;--green:#a36cff;--green-dark:#35245c;--blue:#77b7ff;--blue-dark:#1b3155;--purple:#c3a0ff;--coral:#ffb1e8;--coral-dark:#49264e;--safe-bottom:env(safe-area-inset-bottom,0px)}
+html,body{background:#08080e}body{font-family:Montserrat,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 85% 2%,#32165a55,transparent 28%),#08080e}.app-shell{max-width:500px;background:linear-gradient(180deg,#0b0a12,#08080e 48%,#100c1c);padding-bottom:calc(100px + var(--safe-bottom));min-height:100dvh}.topbar{height:82px;justify-content:center;background:rgba(8,8,14,.91);border:0}.brand{display:flex;flex-direction:column;align-items:center;gap:0;text-transform:none;font-size:16px;letter-spacing:-.3px}.brand small{font-size:11px;color:#8d899d;font-weight:500}.avatar{position:absolute;right:4px;width:28px;height:28px;background:#171620;border:1px solid #625b76;color:#d9d2ec;font-size:12px}.welcome{position:relative;overflow:hidden;padding:18px 4px 26px;min-height:202px}.welcome .eyebrow{font-size:9px;letter-spacing:.8px}.welcome h1{position:relative;z-index:1;font-family:Montserrat,sans-serif;font-size:34px;max-width:285px;letter-spacing:-1.6px;line-height:1.15;margin:20px 0 12px}.welcome h1 span{white-space:nowrap}.welcome p{position:relative;z-index:1;max-width:250px;font-size:15px;line-height:1.5;color:#b5afc8}.welcome-orb{position:absolute;right:-20px;top:24px;width:190px;height:155px;pointer-events:none;filter:drop-shadow(0 0 24px #8a45ff99)}.welcome-orb:before{content:"";position:absolute;inset:23px 4px 16px 27px;border:2px solid #dfb4ff;border-radius:58% 42% 52% 38%;background:radial-gradient(ellipse at 25% 35%,#fff9 0,#bb69ffcc 16%,#3620b5 39%,#111b7e 65%,#0b0a20 77%);transform:rotate(-26deg);box-shadow:inset -12px -14px 28px #16a2ffbb,inset 10px 8px 22px #ffa6ff,0 0 22px #a46cff}.welcome-orb i{position:absolute;z-index:1;left:2px;top:78px;width:112px;height:40px;border:1px solid #75c4ff;border-radius:50%;transform:rotate(-42deg);filter:blur(.3px);box-shadow:0 0 12px #498cff}.welcome-orb b{position:absolute;right:4px;top:36px;width:22px;height:22px;border-radius:50%;background:#cbb6ff;filter:blur(11px)}.hero-link{position:relative;width:100%;height:164px;text-align:left;border:1px solid #9566ff;border-radius:24px;padding:24px;background:linear-gradient(125deg,#602bd4,#7669d4 64%,#a7a5ed);box-shadow:0 10px 40px #6237d655;overflow:hidden}.hero-link:after{content:"";position:absolute;width:170px;height:170px;border-radius:50%;right:-30px;top:-85px;background:#d9b2ff;filter:blur(42px);opacity:.7}.hero-link-icon{display:block;font-size:28px;line-height:1;margin-bottom:12px}.hero-link b,.hero-link small{display:block;position:relative;z-index:1}.hero-link b{font-size:22px}.hero-link small{font-size:14px;color:#e5ddff;margin-top:3px;max-width:180px}.hero-link-arrow{position:absolute;right:22px;bottom:20px;width:48px;height:48px;border-radius:15px;background:#e6dfff;color:#5432a2;font-size:30px;display:grid;place-items:center}.section-heading-spaced{margin-top:24px}.section-heading h2{font-size:19px;letter-spacing:-.5px}.menu-list{display:grid;grid-template-columns:1fr 1fr;gap:9px}.menu-card{position:relative;display:grid;grid-template-columns:1fr;justify-items:start;gap:12px;min-height:128px;border:1px solid #302c44;border-radius:19px;background:linear-gradient(140deg,#1b1929,#11111b);padding:16px;box-shadow:inset 0 1px #ffffff08}.menu-card:first-child{background:linear-gradient(145deg,#652fe1,#342050);padding:16px;border:1px solid #9573ff}.menu-card:first-child .menu-icon{background:transparent}.menu-icon{width:32px;height:32px;flex:auto;background:transparent;color:#d3bcff;font-size:27px}.menu-icon.bulb{color:#d3bcff}.menu-copy b{font-family:Montserrat,sans-serif;font-size:14px;letter-spacing:-.3px;line-height:1.3}.menu-copy small{font-size:11px;color:#aaa5ba}.menu-card .chevron,.menu-card .count-pill{display:none}.activity-list{display:grid;gap:10px;padding:0 2px}.activity-row{display:flex;align-items:center;gap:12px;padding:8px 0}.activity-thumb{width:56px;height:52px;flex:none;border-radius:13px;background:radial-gradient(circle at 35% 35%,#d1a5ff,#5225a3 45%,#11132c);display:grid;place-items:center;font-size:23px;box-shadow:inset 0 0 18px #9b64ff66}.activity-row b,.activity-row small{display:block}.activity-row b{font-size:13px}.activity-row small{font-size:11px;color:var(--muted);margin-top:4px}.activity-empty{padding:10px 0}.view{padding-top:16px}.page-title-row{align-items:center}.page-title-row h1{font-size:26px;margin:0}.page-title-row .eyebrow{display:none}.primary-button,.submit-button{background:linear-gradient(120deg,#a878ff,#6b36dd);color:white;border-radius:14px}.icon-button{width:48px;height:48px;border-radius:15px;background:linear-gradient(130deg,#a77cff,#7142dd);font-size:27px}.lead{font-size:13px}.plan-modes{display:grid;grid-template-columns:repeat(3,1fr);margin:18px 0 12px;padding:4px;background:#191823;border:1px solid #282638;border-radius:22px}.plan-modes button{border:0;border-radius:18px;background:transparent;color:#d3cfde;padding:10px 3px;font-size:12px}.plan-modes button.selected{background:linear-gradient(130deg,#a46cff,#6036d4);color:#fff}.month-switch{padding:12px 3px}.month-switch b{font-size:15px}.week-grid{gap:2px}.week-grid div{padding:11px 0}.week-grid b{font-size:10px}.week-grid small{font-size:14px}.week-grid .today{background:#7942e9;color:#fff;box-shadow:0 0 15px #965bff}.plan-card,.next-card,.material-card,.reference-card,.idea-card{background:linear-gradient(135deg,#181722,#111118);border-color:#292638;border-radius:18px}.plan-card{padding:16px}.plan-card h3{font-size:15px}.status-editing{color:#d9c0ff;background:#39265b}.status-plan{color:#d4cedf;background:#292633}.status-review{color:#94c9ff;background:#213252}.status-ready{color:#80e7ba;background:#164638}.tag-lime{background:#382659;color:#d2aeff}.tag-blue{background:#1d3154;color:#9acbff}.tag-purple{background:#38284f;color:#e0c3ff}.reference-search{display:flex;gap:10px;align-items:center;margin-top:18px;height:48px;border-radius:17px;background:#191823;border:1px solid #282638;padding:0 15px;color:#aaa5ba}.reference-search span{font-size:23px}.reference-search input{border:0;outline:0;background:transparent;color:#fff;min-width:0;flex:1;font-size:13px}.reference-search input::placeholder{color:#9792a5}.reference-filters{margin:12px 0 4px}.reference-filters .filter-chip{border-radius:18px;padding:8px 12px;background:#171620;border-color:#292638;color:#d1ccda}.reference-filters .filter-chip.selected{background:linear-gradient(120deg,#a46cff,#6036d4);border-color:transparent;color:white}.reference-grid{grid-template-columns:1fr;gap:10px;margin-top:12px}.reference-card{display:flex;align-items:stretch;min-height:126px}.reference-open{display:block;flex:0 0 36%;padding:10px}.ref-art{height:100%;min-height:106px;border-radius:14px;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 30%,#bb8cff,#5229a7 49%,#101124)!important}.ref-art i{font-style:normal;color:#fff}.ref-art .big-type{font-size:12px;text-align:center}.ref-body{min-width:0;flex:1;padding:13px 10px 12px 2px}.ref-body h3{font-size:13px;line-height:1.35;margin:7px 0 3px}.ref-body p{font-size:10px;color:#aaa5ba;line-height:1.4;margin:0 0 5px}.ref-body small{display:block;margin-top:5px}.add-ref-card{display:none}.material-cover{border-radius:13px}.team-list{display:grid;gap:9px;margin-top:18px}.team-member{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid #2e2a41;border-radius:17px;background:#171620}.team-avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#b77cff,#5431bb);font-weight:800}.team-member b,.team-member small{display:block}.team-member b{font-size:14px}.team-member small{font-size:11px;color:var(--muted);margin-top:3px}.member-count{margin-left:auto;font-size:10px;color:#b7a7d8}.bottom-nav{grid-template-columns:1fr 1fr 1.1fr 1fr 1fr;width:min(500px,100%);padding:8px 8px calc(7px + var(--safe-bottom));background:rgba(14,13,22,.95);border-color:#282637}.nav-item{gap:3px;color:#888496}.nav-item span{font-size:20px}.nav-item small{font-size:9px}.nav-item.active{color:#caa4ff}.nav-item.active span{color:#caa4ff}.nav-add{align-self:start;margin-top:-22px}.nav-add span{width:56px;height:56px;border-radius:20px;background:linear-gradient(135deg,#bb8cff,#6733df);box-shadow:0 5px 25px #7f49ed88;color:white!important;font-size:34px!important;display:grid;place-items:center}.quick-menu{position:fixed;z-index:20;bottom:calc(88px + var(--safe-bottom));left:50%;transform:translateX(-50%);width:min(270px,calc(100vw - 32px));padding:8px;border:1px solid #3c3657;border-radius:16px;background:#181622;box-shadow:0 15px 40px #000b}.quick-menu button{display:block;width:100%;padding:12px;border:0;border-radius:10px;text-align:left;background:transparent;color:#fff}.quick-menu button+button{border-top:1px solid #ffffff0c}.bottom-nav .nav-item:not(.nav-add){padding-top:3px}.toast{background:#985eff;color:white;bottom:calc(82px + var(--safe-bottom))}dialog{background:#171620;border-color:#39324f;border-radius:22px}#ideaForm input,#ideaForm select,#contentForm input,#contentForm select,#referenceForm input,#referenceForm select{background:#101018;border-color:#3a354d;border-radius:12px}#ideaForm input:focus,#ideaForm select:focus,#contentForm input:focus,#contentForm select:focus,#referenceForm input:focus,#referenceForm select:focus{border-color:#a36cff}.submit-button{height:50px;border-radius:14px}.detail-heading h1{font-size:23px}.detail-tabs button.selected{border-bottom-color:#a36cff}.back-button,.text-action,.source-link{color:#c5a4ff}.week-grid .today small{color:white}
+@media(max-width:370px){.welcome h1{font-size:30px}.menu-card{padding:12px;min-height:120px}.menu-copy b{font-size:12px}.nav-item small{font-size:8px}.hero-link{height:148px}}
+
+/* Reference editor: keep each field in its own row inside the dialog. */
+#referenceDialog {
+  width: min(440px, calc(100% - 32px));
+  max-height: min(88dvh, 680px);
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+#referenceForm {
+  display: grid;
+  gap: 15px;
+  padding: 22px;
+}
+
+#referenceForm .dialog-grabber {
+  display: none;
+}
+
+#referenceForm .dialog-heading {
+  margin: 0 0 2px;
+}
+
+#referenceForm .dialog-heading .eyebrow {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 10px;
+  letter-spacing: .08em;
+}
+
+#referenceForm .dialog-heading h2 {
+  margin: 0;
+  font-family: Manrope, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 21px;
+  line-height: 1.25;
+  letter-spacing: -.4px;
+}
+
+#referenceForm > label {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+  color: #e8e2f2;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+#referenceForm .optional {
+  margin-left: 4px;
+  color: #9690a5;
+  font-size: 11px;
+  font-weight: 450;
+}
+
+#referenceForm input,
+#referenceForm select,
+#referenceForm textarea {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: 11px 13px;
+  border: 1px solid #3c3652;
+  border-radius: 13px;
+  outline: 0;
+  background: linear-gradient(145deg, #12111b, #171521);
+  color: #f7f4ff;
+  font: 500 14px/1.45 Manrope, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  box-shadow: inset 0 1px #ffffff08;
+  transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
+}
+
+#referenceForm textarea {
+  min-height: 82px;
+  resize: vertical;
+}
+
+#referenceForm input::placeholder,
+#referenceForm textarea::placeholder {
+  color: #777285;
+  opacity: 1;
+}
+
+#referenceForm input:focus,
+#referenceForm select:focus,
+#referenceForm textarea:focus {
+  border-color: #a36cff;
+  background: #151320;
+  box-shadow: 0 0 0 3px #9a5cff24, inset 0 1px #ffffff0a;
+}
+
+#referenceForm select {
+  appearance: none;
+  padding-right: 40px;
+  background-image: linear-gradient(45deg, transparent 50%, #c5b6df 50%), linear-gradient(135deg, #c5b6df 50%, transparent 50%), linear-gradient(145deg, #12111b, #171521);
+  background-position: calc(100% - 18px) 20px, calc(100% - 13px) 20px, 0 0;
+  background-size: 5px 5px, 5px 5px, 100% 100%;
+  background-repeat: no-repeat;
+}
+
+#referenceForm .submit-button {
+  width: 100%;
+  min-height: 50px;
+  margin-top: 2px;
+  border: 0;
+  border-radius: 15px;
+  font-size: 15px;
+  font-weight: 750;
+  box-shadow: 0 8px 24px #7546d744;
+}
+
+@media (max-width: 370px) {
+  #referenceForm { gap: 12px; padding: 18px; }
+  #referenceDialog { max-height: 84dvh; }
+}
+/* Shared workspace controls and Telegram viewport */
+body,h1,h2,.brand,.menu-copy b,.section-heading h2,.dialog-heading h2{font-family:Manrope,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:-.3px}.welcome .eyebrow{display:none}.welcome h1{font-size:30px;margin-top:18px;max-width:290px}.welcome{min-height:180px}.welcome p{max-width:255px}.welcome-orb{right:-55px;top:24px;opacity:.85}.hero-link{background:linear-gradient(125deg,#5731c4,#7660cc 65%,#9f9bdb)}.menu-card:first-child{background:linear-gradient(145deg,#292139,#191624);border-color:#49405d}.menu-list{margin-top:14px}.menu-card:nth-child(n+3){display:none}.menu-card{min-height:137px}.menu-copy b{font-size:17px}.menu-copy small{font-size:12px}.menu-icon{font-size:29px}.bottom-nav{padding-bottom:calc(10px + max(var(--safe-bottom),var(--tg-safe-bottom,0px)))}.app-shell{padding-bottom:calc(105px + max(var(--safe-bottom),var(--tg-safe-bottom,0px)))}.nav-add span{background:linear-gradient(145deg,#b894f4,#7546d7);box-shadow:0 4px 20px #7952bd55}.connection-status{position:relative;margin:20px 0;padding:16px;border:1px solid #49405f;background:#20192f;border-radius:16px;color:#ded4ed;line-height:1.5;font-size:14px}.connection-status[hidden]{display:none}.telegram-launch{display:block;color:#dcc4ff;margin-top:10px;font-weight:700}.empty-note,.reference-empty{font-size:14px;color:#a6a0b7;line-height:1.6;padding:14px 0}.week-summary{font-size:13px;color:#b9acca;margin:18px 2px 6px}.activity-row{width:100%;border:0;background:none;text-align:left;color:#fff}.activity-row b{font-weight:600}.activity-row small{line-height:1.5}.editor-form{padding:20px;display:grid;gap:15px}.editor-form label{display:grid;gap:7px;font-size:13px;color:#d4cbdf}.editor-form input,.editor-form select,.editor-form textarea{width:100%;min-width:0;background:#11101b;color:#fff;border:1px solid #3b334e;border-radius:12px;padding:12px;font:inherit;color-scheme:dark;outline:none}.editor-form input:focus,.editor-form select:focus,.editor-form textarea:focus{border-color:#ab82ec}.editor-form textarea{resize:vertical;line-height:1.55}.editor-form .check-row{display:flex;font-size:13px;gap:10px}.editor-form .check-row input{width:18px;flex:none;accent-color:#9c70ed}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}details summary{cursor:pointer;color:#d2b7ff;padding:7px 0;font-size:14px}dialog{max-height:calc(100dvh - 40px);overflow:auto;width:min(460px,calc(100% - 24px));overscroll-behavior:contain}#quickMenu{margin:auto auto calc(92px + max(var(--safe-bottom),var(--tg-safe-bottom,0px)));width:min(310px,calc(100% - 32px));padding:8px}#quickMenu::backdrop{background:#05040b88}.quick-actions button{width:100%;display:block;padding:15px 16px;text-align:left;color:white;border:0;border-radius:12px;background:none;font-size:15px}.quick-actions button:hover{background:#2c2240}.quick-actions button+button{border-top:1px solid #ffffff0b}.quick-actions button:last-child{color:#a59bb5}.team-member{flex-wrap:wrap}.team-member .text-action{margin-left:auto}.team-invite{display:block;margin:20px 0;text-align:center;text-decoration:none;padding:14px}.member-count{font-size:11px}.ref-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}.ref-actions .text-action{padding:0;font-size:11px}.ref-body small{font-size:10px;color:#9e94b1;line-height:1.4}.ref-body p{font-size:12px}.ref-art{overflow:hidden}.ref-art .big-type{font-size:12px;overflow-wrap:anywhere;padding:8px}.week-grid button{position:relative;display:flex;flex-direction:column;align-items:center;gap:7px;padding:12px 0;min-width:0;border:0;border-radius:15px;background:#1a1825;color:#ada7ba;font:inherit}.week-grid button.today{background:linear-gradient(140deg,#a878ec,#703fc6);color:#fff}.week-grid button b{font-size:11px;font-weight:500}.week-grid button small{font-size:17px;color:inherit}.month-grid{gap:5px}.month-grid button{padding:8px 0}.month-grid button b{display:none}.calendar-dot{position:absolute;bottom:4px;width:4px;height:4px;background:#d9b6ff;border-radius:50%}.week-grid[hidden],.month-switch[hidden]{display:none}.keyboard-open .bottom-nav{display:none}.keyboard-open .app-shell{padding-bottom:25px}button:disabled{opacity:.55;cursor:wait}.detail-heading h1{overflow-wrap:anywhere}.detail-section h2{font:700 17px Manrope,sans-serif}.detail-section textarea{font-family:inherit}.comment small{font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}.comment b{font-size:13px}.ref-body h3{overflow-wrap:anywhere}.day-label{font-size:13px;letter-spacing:0;text-transform:none}.text-action,.source-link{color:#cdb4ef}.live-dot{background:#9e71dc}.bottom-nav{z-index:10}.toast{max-width:calc(100% - 32px);white-space:normal;text-align:center}.nav-item small{font-size:10px}.icon-button{background:linear-gradient(135deg,#b993ef,#7044ce)}.plan-modes button.selected{background:linear-gradient(135deg,#b691e8,#7751c0)}.nav-item.active small{font-weight:600}.topbar{position:relative}.brand{font-size:17px}.brand small{font-size:12px}.submit-button{font-size:14px}.menu-icon svg,.nav-item svg{width:25px;height:25px;display:block}.hero-link-icon svg{width:30px;height:30px}.plan-card{margin-bottom:10px}.detail-section #detailUpdated{font-size:11px}.detail-section .submit-button{margin-top:8px}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}@media(min-width:700px){.bottom-nav{bottom:0;border-bottom-left-radius:0;border-bottom-right-radius:0}.app-shell{border-radius:0;border-top:0;min-height:100dvh}body{padding:0}}
+.welcome h1{max-width:none;white-space:nowrap;font-size:27px}.hero-link small{max-width:205px}.ref-art img{width:100%;height:100%;object-fit:cover}.week-grid button b{text-transform:capitalize}.team-avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.connection-status{position:sticky;top:8px;z-index:9;box-shadow:0 10px 24px #0005}.connection-status button{display:inline-block;margin-left:10px;font-size:13px;font-weight:700}.draft-notice,.conflict-notice{border:1px solid #625174;border-radius:12px;padding:12px;background:#282032;color:#ddd1ec;font-size:13px;line-height:1.55}.conflict-notice{border-color:#9c7461;background:#30251f}.draft-notice .text-action,.conflict-notice .text-action{padding:5px 0;display:block;font-size:13px}.week-summary{font-variant-numeric:tabular-nums}form button:disabled{cursor:progress}#detailForm button.submit-button{scroll-margin-bottom:110px}input,textarea,select{scroll-margin-top:70px;scroll-margin-bottom:120px}@media(max-width:370px){.welcome h1{font-size:24px;white-space:normal}.menu-copy b{font-size:15px}.form-grid{grid-template-columns:1fr}.connection-status{font-size:12px;padding:12px}.nav-item small{font-size:9px}}
+
+/* Reference form matched to the supplied glass-panel design. */
+#referenceDialog {
+  position: fixed;
+  width: min(1068px, 74vw, 99dvh);
+  max-width: none;
+  max-height: min(92dvh, 980px);
+  padding: 0;
+  overflow: auto;
+  border: 1.5px solid #a969ff;
+  border-radius: clamp(24px, 3.4vw, 48px);
+  background:
+    radial-gradient(ellipse at 86% 0%, #31239a6e 0, transparent 33%),
+    radial-gradient(ellipse at 18% 100%, #43136c58 0, transparent 42%),
+    linear-gradient(132deg, #100c20 0%, #100d25 52%, #0c0d23 100%);
+  color: #f8f6ff;
+  box-shadow: 0 0 32px #9d43ff38, inset 0 1px #ffffff20, 0 28px 90px #000b;
+  overscroll-behavior: contain;
+  isolation: isolate;
+  container-type: inline-size;
+}
+
+#referenceDialog::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    radial-gradient(ellipse at 77% 5%, #5144ff2e, transparent 35%),
+    radial-gradient(ellipse at 45% 88%, #8124d41c, transparent 48%);
+  content: "";
+  pointer-events: none;
+}
+
+#referenceDialog::backdrop {
+  background: #070611a6;
+  backdrop-filter: blur(12px) saturate(.8);
+}
+
+#referenceForm.reference-form {
+  display: grid;
+  gap: clamp(22px, 3vw, 42px);
+  padding: clamp(26px, 4.2vw, 60px);
+}
+
+#referenceForm .reference-form-top {
+  display: flex;
+  min-height: clamp(42px, 4.7vw, 68px);
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+#referenceForm .reference-form-brand {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: clamp(14px, 1.8vw, 26px);
+}
+
+#referenceForm .reference-brand-icon {
+  display: grid;
+  width: clamp(40px, 4.2vw, 60px);
+  height: clamp(40px, 4.2vw, 60px);
+  flex: 0 0 auto;
+  place-items: center;
+  color: #aa5cff;
+  filter: drop-shadow(0 0 12px #9a41ff66);
+}
+
+#referenceForm .reference-brand-icon svg {
+  width: 100%;
+  height: 100%;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+#referenceForm .reference-form-brand .eyebrow {
+  display: block;
+  color: #9871ff;
+  font-size: clamp(11px, 1.6vw, 22px);
+  font-weight: 800;
+  letter-spacing: .22em;
+  line-height: 1.15;
+}
+
+#referenceForm .reference-close {
+  display: grid;
+  width: clamp(48px, 4.7vw, 68px);
+  height: clamp(48px, 4.7vw, 68px);
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid #5c43a34d;
+  border-radius: clamp(14px, 1.6vw, 22px);
+  background: linear-gradient(145deg, #211c3a, #1a1731);
+  color: #fff;
+  font: 400 clamp(30px, 3vw, 42px)/1 Manrope, sans-serif;
+  cursor: pointer;
+}
+
+#referenceForm > h2 {
+  margin: clamp(-8px, -.5vw, -2px) 0 0;
+  color: #faf8ff;
+  font: 800 clamp(30px, 4vw, 54px)/1.12 Manrope, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  letter-spacing: -.045em;
+}
+
+#referenceForm .reference-fields {
+  display: grid;
+  gap: clamp(20px, 2.2vw, 32px);
+  margin-top: clamp(2px, .7vw, 10px);
+}
+
+#referenceForm .reference-field {
+  display: grid;
+  grid-template-columns: clamp(44px, 4.2vw, 60px) clamp(106px, 14vw, 190px) minmax(0, 1fr);
+  min-width: 0;
+  align-items: center;
+  column-gap: clamp(12px, 1.6vw, 24px);
+  color: #f8f6ff;
+}
+
+#referenceForm .reference-field-icon {
+  display: grid;
+  width: clamp(44px, 4.2vw, 60px);
+  height: clamp(44px, 4.2vw, 60px);
+  place-items: center;
+  border: 1px solid #ffffff0a;
+  border-radius: clamp(13px, 1.4vw, 20px);
+  background: linear-gradient(145deg, #282047, #1b1836);
+  color: #a56aff;
+  font-size: clamp(26px, 3vw, 42px);
+  font-weight: 500;
+  line-height: 1;
+  box-shadow: inset 0 1px #ffffff0a;
+}
+
+#referenceForm .reference-field-icon svg {
+  width: 58%;
+  height: 58%;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+#referenceForm .reference-field-name {
+  color: #f7f4ff;
+  font-size: clamp(15px, 1.95vw, 28px);
+  font-weight: 500;
+  letter-spacing: -.025em;
+}
+
+#referenceForm .reference-field input,
+#referenceForm .reference-field select,
+#referenceForm .reference-field textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  border: 1.5px solid #8965d7;
+  border-radius: clamp(14px, 1.8vw, 26px);
+  outline: 0;
+  background: linear-gradient(115deg, #211a37d9, #19192ee8);
+  color: #f7f4ff;
+  font: 500 clamp(15px, 2.05vw, 28px)/1.4 Manrope, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  box-shadow: inset 0 1px #ffffff0c, 0 0 16px #8050df0a;
+  transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
+}
+
+#referenceForm .reference-field input,
+#referenceForm .reference-field select {
+  height: clamp(54px, 5.2vw, 74px);
+  padding: 0 clamp(16px, 1.8vw, 26px);
+}
+
+#referenceForm .reference-field textarea {
+  min-height: clamp(100px, 13.2vw, 144px);
+  padding: clamp(14px, 1.5vw, 21px) clamp(16px, 1.8vw, 26px);
+  resize: vertical;
+}
+
+#referenceForm .reference-field input::placeholder,
+#referenceForm .reference-field textarea::placeholder {
+  color: #9690a5;
+  opacity: .8;
+}
+
+#referenceForm .reference-field input:focus,
+#referenceForm .reference-field select:focus,
+#referenceForm .reference-field textarea:focus {
+  border-color: #b985ff;
+  background-color: #211a38;
+  box-shadow: 0 0 0 3px #a24cff20, 0 0 20px #894dff24, inset 0 1px #ffffff12;
+}
+
+#referenceForm .reference-field select {
+  appearance: none;
+  padding-right: 46px;
+  background-image: linear-gradient(45deg, transparent 50%, #f6f1ff 50%), linear-gradient(135deg, #f6f1ff 50%, transparent 50%);
+  background-position: calc(100% - 24px) 50%, calc(100% - 17px) 50%;
+  background-size: 8px 8px, 8px 8px;
+  background-repeat: no-repeat;
+}
+
+#referenceForm .submit-button {
+  width: 100%;
+  height: clamp(64px, 6.8vw, 98px);
+  margin: clamp(4px, .8vw, 12px) 0 0;
+  border: 1px solid #d17aff;
+  border-radius: clamp(20px, 2.2vw, 32px);
+  background: linear-gradient(105deg, #d408fb 0%, #7a12fa 47%, #328bf5 100%);
+  color: #fff;
+  font: 800 clamp(20px, 2.5vw, 34px)/1 Manrope, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  box-shadow: 0 0 26px #a72fff55, 0 8px 25px #11102a66, inset 0 1px #ffffff4d;
+}
+
+@media (max-width: 700px) {
+  #referenceDialog {
+    width: calc(100vw - 24px);
+    max-height: 92dvh;
+    border-radius: 28px;
+  }
+
+  #referenceForm.reference-form {
+    gap: 22px;
+    padding: 24px 20px 26px;
+  }
+
+  #referenceForm .reference-form-top { min-height: 44px; }
+  #referenceForm .reference-form-brand { gap: 11px; }
+  #referenceForm .reference-brand-icon { width: 38px; height: 38px; }
+  #referenceForm .reference-form-brand .eyebrow { font-size: 10px; letter-spacing: .16em; }
+  #referenceForm .reference-close { width: 42px; height: 42px; border-radius: 13px; font-size: 28px; }
+  #referenceForm > h2 { font-size: clamp(26px, 7vw, 34px); }
+  #referenceForm .reference-fields { gap: 17px; margin-top: 0; }
+  #referenceForm .reference-field {
+    grid-template-columns: 42px 78px minmax(0, 1fr);
+    column-gap: 9px;
+  }
+  #referenceForm .reference-field-icon { width: 42px; height: 42px; border-radius: 13px; font-size: 28px; }
+  #referenceForm .reference-field-name { font-size: 13px; }
+  #referenceForm .reference-field input,
+  #referenceForm .reference-field select,
+  #referenceForm .reference-field textarea { border-radius: 14px; font-size: 13px; }
+  #referenceForm .reference-field input,
+  #referenceForm .reference-field select { height: 50px; padding: 0 12px; }
+  #referenceForm .reference-field textarea { min-height: 90px; padding: 12px; }
+  #referenceForm .reference-field select { padding-right: 30px; background-position: calc(100% - 16px) 50%, calc(100% - 10px) 50%; background-size: 6px 6px, 6px 6px; }
+  #referenceForm .submit-button { height: 62px; border-radius: 19px; font-size: 19px; }
+}
+
+@media (max-width: 360px) {
+  #referenceForm.reference-form { padding-inline: 16px; }
+  #referenceForm .reference-field { grid-template-columns: 36px 68px minmax(0, 1fr); column-gap: 7px; }
+  #referenceForm .reference-field-icon { width: 36px; height: 36px; border-radius: 11px; }
+  #referenceForm .reference-field-name { font-size: 12px; }
+  #referenceForm .reference-field input,
+  #referenceForm .reference-field select,
+  #referenceForm .reference-field textarea { font-size: 12px; }
+}
+
+/* Twiglles palette: Dark Ruby, Black C, Cultured Pearl, Cool Gray and Creme White. */
+:root {
+  --bg: #030303;
+  --panel: #2c2929;
+  --panel2: #373333;
+  --line: #494343;
+  --text: #f5f4f2;
+  --muted: #dcd7d4;
+  --green: #70000e;
+  --green-dark: #390008;
+  --blue: #c3b79d;
+  --blue-dark: #494131;
+  --purple: #c3b79d;
+  --coral: #a63b42;
+  --coral-dark: #42171b;
+}
+
+html, body { background: #030303; color: #f5f4f2; }
+body { background: radial-gradient(ellipse at 82% 0%, #70000e22, transparent 30%), #030303; }
+.app-shell { background: linear-gradient(180deg, #030303 0%, #090707 55%, #100b0b 100%); }
+.topbar { background: rgba(3,3,3,.96); border-color: #2c2929; }
+.brand, h1, h2, h3, .section-heading h2, .menu-copy b { color: #f5f4f2; }
+.brand small, .menu-copy small, .lead, .welcome p, .empty-note, .week-summary,
+.ref-body p, .ref-body small, .team-member small, .eyebrow { color: #dcd7d4; }
+.welcome-orb { filter: drop-shadow(0 0 24px #70000e88); }
+.welcome-orb:before {
+  border-color: #c3b79d;
+  background: radial-gradient(ellipse at 28% 30%, #f5f4f2cc 0, #c3b79dcc 15%, #70000e 43%, #370008 72%, #030303 84%);
+  box-shadow: inset -12px -14px 28px #70000eaa, inset 10px 8px 22px #f5f4f266, 0 0 24px #70000e88;
+}
+.welcome-orb i { border-color: #c3b79d; box-shadow: 0 0 12px #70000e; }
+.welcome-orb b { background: #f5f4f2; }
+.hero-link {
+  border-color: #9c343d;
+  background: linear-gradient(125deg, #70000e, #4c090f 62%, #2c2929);
+  box-shadow: 0 10px 40px #70000e55;
+}
+.hero-link:after { background: #c3b79d; opacity: .35; }
+.hero-link small { color: #f5f4f2; }
+.hero-link-arrow { background: #c3b79d; color: #2c2929; }
+.menu-card, .plan-card, .next-card, .material-card, .reference-card, .idea-card,
+.team-member, .detail-section, .stat, .workflow-note, .hint-card {
+  background: linear-gradient(140deg, #302c2c, #211f1f);
+  border-color: #494343;
+}
+.menu-card:first-child { background: linear-gradient(145deg, #70000e, #390008); border-color: #9c343d; }
+.menu-icon, .team-avatar, .activity-thumb { background: linear-gradient(145deg, #70000e, #390008); color: #f5f4f2; }
+.icon-button, .primary-button, .submit-button, .save-button,
+.filter-chip.selected, .plan-modes button.selected, .week-grid .today,
+.nav-add span, .next-date, .person-dot, .hint-card>span {
+  background: linear-gradient(125deg, #8a111e, #70000e 62%, #4a060d);
+  border-color: #9d3942;
+  color: #f5f4f2;
+}
+.nav-item.active, .nav-item.active span, .nav-item.active small { color: #c3b79d; }
+.bottom-nav { background: rgba(12,10,10,.97); border-color: #494343; }
+.text-action, .source-link, .back-button, details summary { color: #c3b79d; }
+.filter-chip, .plan-modes, .reference-search, .week-grid button { background-color: #2c2929; border-color: #494343; color: #dcd7d4; }
+.filter-chip.selected { color: #f5f4f2; }
+.status-editing, .tag-purple { color: #f5f4f2; background: #4a1016; }
+.status-plan, .tag-blue { color: #dcd7d4; background: #373333; }
+.status-review { color: #c3b79d; background: #494131; }
+.status-ready, .tag-lime { color: #f5f4f2; background: #70000e; }
+.person-dot.peach, .person-dot.violet { background: #c3b79d; color: #2c2929; }
+.calendar-dot, .live-dot { background: #70000e; }
+.toast { background: #70000e; color: #f5f4f2; }
+.reference-card, .plan-card, .next-card { border-color: #494343; }
+.detail-section textarea, .comment-form input, .editor-form input,
+.editor-form select, .editor-form textarea {
+  background: #1d1b1b;
+  border-color: #514a4a;
+  color: #f5f4f2;
+}
+.editor-form input:focus, .editor-form select:focus, .editor-form textarea:focus,
+.detail-section textarea:focus { border-color: #a63b42; }
+
+/* The expanded reference form uses the same palette as the rest of the app. */
+#referenceDialog {
+  border-color: #8d343c;
+  background:
+    radial-gradient(ellipse at 86% 0%, #70000e40 0, transparent 34%),
+    radial-gradient(ellipse at 18% 100%, #c3b79d18 0, transparent 42%),
+    linear-gradient(132deg, #100c0c 0%, #171313 52%, #0c0b0b 100%);
+  box-shadow: 0 0 32px #70000e30, inset 0 1px #ffffff18, 0 28px 90px #000b;
+}
+#referenceDialog::before {
+  background: radial-gradient(ellipse at 77% 5%, #70000e25, transparent 35%), radial-gradient(ellipse at 45% 88%, #c3b79d12, transparent 48%);
+}
+#referenceForm .reference-form-brand .eyebrow,
+#referenceForm .reference-brand-icon,
+#referenceForm .reference-field-icon { color: #c3b79d; }
+#referenceForm .reference-brand-icon { filter: drop-shadow(0 0 12px #70000e55); }
+#referenceForm .reference-close,
+#referenceForm .reference-field-icon {
+  border-color: #ffffff10;
+  background: linear-gradient(145deg, #373333, #211f1f);
+}
+#referenceForm .reference-field input,
+#referenceForm .reference-field select,
+#referenceForm .reference-field textarea {
+  border-color: #655454;
+  background: linear-gradient(115deg, #2c2929, #211f1f);
+  color: #f5f4f2;
+}
+#referenceForm .reference-field input:focus,
+#referenceForm .reference-field select:focus,
+#referenceForm .reference-field textarea:focus {
+  border-color: #a63b42;
+  background-color: #2c2929;
+  box-shadow: 0 0 0 3px #70000e30, 0 0 20px #70000e20, inset 0 1px #ffffff12;
+}
+#referenceForm .submit-button {
+  border-color: #a63b42;
+  background: linear-gradient(105deg, #8c0c1a 0%, #70000e 55%, #43060d 100%);
+  box-shadow: 0 0 26px #70000e44, 0 8px 25px #11102a66, inset 0 1px #ffffff2a;
+}
+
+@media (min-width: 701px) {
+  #referenceDialog { border-radius: clamp(24px, 3.4cqw, 48px); }
+  #referenceForm.reference-form { gap: clamp(18px, 3.3cqw, 36px); padding: clamp(26px, 5.6cqw, 60px); }
+  #referenceForm .reference-form-top { min-height: clamp(42px, 6.4cqw, 68px); }
+  #referenceForm .reference-form-brand { gap: clamp(14px, 2.4cqw, 26px); }
+  #referenceForm .reference-brand-icon { width: clamp(40px, 5.6cqw, 60px); height: clamp(40px, 5.6cqw, 60px); }
+  #referenceForm .reference-form-brand .eyebrow { font-size: clamp(11px, 2.06cqw, 22px); }
+  #referenceForm .reference-close { width: clamp(48px, 6.37cqw, 68px); height: clamp(48px, 6.37cqw, 68px); border-radius: clamp(14px, 2.05cqw, 22px); font-size: clamp(30px, 3.94cqw, 42px); }
+  #referenceForm > h2 { font-size: clamp(30px, 5.05cqw, 54px); }
+  #referenceForm .reference-fields { gap: clamp(20px, 3cqw, 32px); margin-top: clamp(2px, .94cqw, 10px); }
+  #referenceForm .reference-field { grid-template-columns: clamp(44px, 5.6cqw, 60px) clamp(106px, 17.8cqw, 190px) minmax(0, 1fr); column-gap: clamp(12px, 2.25cqw, 24px); }
+  #referenceForm .reference-field-icon { width: clamp(44px, 5.6cqw, 60px); height: clamp(44px, 5.6cqw, 60px); border-radius: clamp(13px, 1.9cqw, 20px); font-size: clamp(26px, 3.94cqw, 42px); }
+  #referenceForm .reference-field-name { font-size: clamp(15px, 2.63cqw, 28px); }
+  #referenceForm .reference-field input,
+  #referenceForm .reference-field select,
+  #referenceForm .reference-field textarea { border-radius: clamp(14px, 2.43cqw, 26px); font-size: clamp(15px, 2.63cqw, 28px); }
+  #referenceForm .reference-field input,
+  #referenceForm .reference-field select { height: clamp(54px, 6.93cqw, 74px); padding-inline: clamp(16px, 2.43cqw, 26px); }
+  #referenceForm .reference-field textarea { min-height: clamp(100px, 13.5cqw, 144px); padding: clamp(14px, 1.97cqw, 21px) clamp(16px, 2.43cqw, 26px); }
+  #referenceForm .reference-field select { padding-right: 46px; background-position: calc(100% - 24px) 50%, calc(100% - 17px) 50%; background-size: 8px 8px, 8px 8px; }
+  #referenceForm .submit-button { height: clamp(64px, 9.18cqw, 98px); border-radius: clamp(20px, 3cqw, 32px); font-size: clamp(20px, 3.19cqw, 34px); }
+}

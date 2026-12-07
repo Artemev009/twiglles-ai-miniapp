@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="description" content="Рабочее пространство команды Twiglles" />
+  <title>Twiglles</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./theme.css?v=7" />
+  <link rel="stylesheet" href="./workspace.css?v=15" />
+  <script src="https://telegram.org/js/telegram-web-app.js?65"></script>
+  <script type="module" src="./app.js?v=14"></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="Twiglles — главная"><span>Twiglles</span><small>мини-приложение</small></a>
+    </header>
+
+    <div id="connectionStatus" class="connection-status" role="status">Загрузка рабочего пространства…</div>
+    <section class="welcome" id="welcome">
+      <div class="welcome-orb" aria-hidden="true"><i></i><b></b></div>
+      <div class="eyebrow"><span class="live-dot"></span> ОБЩЕЕ ПРОСТРАНСТВО КОМАНДЫ</div>
+      <h1>Привет, команда <span>👋</span></h1>
+      <p>Планируем, собираем идеи и создаём контент про ИИ</p>
+    </section>
+
+    <section class="view active" id="view-home" aria-label="Главная">
+      <button class="hero-link" id="addReferenceHero"><span class="hero-link-icon">↗</span><b>Добавить ссылку</b><small>Сохранить референс или идею</small><span class="hero-link-arrow">→</span></button>
+      <div class="section-heading section-heading-spaced"><h2>Ваше пространство</h2></div>
+      <nav class="menu-list" aria-label="Разделы">
+        <button class="menu-card" data-go="plan"><span class="menu-icon">▦</span><span class="menu-copy"><b>Контент-план</b><small>Планы, статусы, публикации</small></span><span class="chevron">›</span></button>
+        <button class="menu-card" data-go="references"><span class="menu-icon">▱</span><span class="menu-copy"><b>Библиотека референсов</b><small>Видео, посты, статьи, идеи</small></span><span class="chevron">›</span></button>
+        <button class="menu-card" data-go="ideas"><span class="menu-icon bulb">♧</span><span class="menu-copy"><b>Идеи</b><small>Банк тем и форматов</small></span><span class="chevron">›</span></button>
+        <button class="menu-card" data-go="team"><span class="menu-icon">♙</span><span class="menu-copy"><b>Команда</b><small>Участники и роли</small></span><span class="chevron">›</span></button>
+      </nav>
+      <div class="section-heading section-heading-spaced"><h2>Последняя активность</h2><button class="text-action" data-go="references">Все →</button></div>
+      <div class="activity-list" id="activityList"></div>
+    </section>
+
+    <section class="view" id="view-ideas" aria-label="Идеи">
+      <div class="page-title-row"><div><div class="eyebrow">РЕДАКЦИОННАЯ ОЧЕРЕДЬ</div><h1>Идеи</h1></div><button class="primary-button" id="addIdea">＋ Добавить</button></div>
+      <p class="lead">Сохраняйте находки, новости и темы, которые стоит обсудить.</p>
+      <div class="filter-row"><button class="filter-chip selected">Все <span id="allCount">0</span></button><button class="filter-chip">Новые</button><button class="filter-chip">Новости</button><button class="filter-chip">Практика</button></div>
+      <div class="idea-list" id="ideaList"></div>
+      <div class="hint-card"><span>i</span><p>На старте выбираем сильные поводы вручную. Очередь помогает не терять хорошие темы.</p></div>
+    </section>
+
+    <section class="view" id="view-plan" aria-label="Контент-план">
+      <div class="page-title-row"><div><div class="eyebrow">ПУБЛИКАЦИИ И СЪЁМКИ</div><h1>Контент-план</h1></div><button class="icon-button" id="planAdd" aria-label="Добавить публикацию">＋</button></div>
+      <div class="plan-modes"><button class="selected" data-plan-mode="week">Неделя</button><button data-plan-mode="month">Месяц</button><button data-plan-mode="list">Список</button></div>
+      <div class="month-switch"><button aria-label="Предыдущая неделя">‹</button><b>7 — 13 декабря</b><button aria-label="Следующая неделя">›</button></div>
+      <div class="week-grid"><div><b>ПН</b><small>7</small></div><div><b>ВТ</b><small>8</small></div><div><b>СР</b><small>9</small></div><div class="today"><b>ЧТ</b><small>10</small></div><div><b>ПТ</b><small>11</small></div><div><b>СБ</b><small>12</small></div><div><b>ВС</b><small>13</small></div></div>
+    </section>
+
+    <section class="view" id="view-references" aria-label="Референсы">
+      <div class="page-title-row"><div><div class="eyebrow">ОБЩАЯ БИБЛИОТЕКА</div><h1>Библиотека</h1></div><button class="icon-button" id="addReference" aria-label="Добавить ссылку">＋</button></div>
+      <p class="lead">Сохраняйте ролики, посты, статьи и идеи для команды.</p>
+      <div class="reference-search"><span>⌕</span><input id="referenceSearch" placeholder="Поиск по ссылкам, темам, описанию..." /></div>
+      <div class="filter-row reference-filters"><button class="filter-chip selected">Все</button><button class="filter-chip">Видео</button><button class="filter-chip">Посты</button><button class="filter-chip">Статьи</button><button class="filter-chip">Идеи</button></div>
+      <div class="reference-grid">
+        <button class="add-ref-card" id="addReferenceAlt"><span>＋</span><b>Добавить референс</b><small>Ссылка на ролик, пост или дизайн</small></button>
+      </div>
+    </section>
+
+    <section class="view" id="view-team" aria-label="Команда">
+      <div class="page-title-row"><div><div class="eyebrow">ОБЩЕЕ ПРОСТРАНСТВО</div><h1>Команда</h1></div></div>
+      <p class="lead">Каждый, кто открывает Mini App по ссылке, сразу становится участником.</p>
+      <div class="team-list" id="teamList"></div>
+    </section>
+
+    <section class="view" id="view-detail" aria-label="Карточка публикации">
+<button class="back-button" data-go="plan">‹ К контент-плану</button><div class="detail-heading"><span class="tag tag-purple" id="detailType"></span><h1 id="detailTitle"></h1></div>
+<form id="detailForm" class="detail-section editor-form"><label>Название<input name="title" required minlength="2" maxlength="120"></label><label>Описание идеи<textarea name="description" rows="2" maxlength="1000"></textarea></label><div class="form-grid"><label>Формат<select name="format"><option>Reels</option><option>Пост</option><option>Stories</option><option>Карусель</option><option>Instagram Reel</option></select></label><label>Статус<select name="status"><option>Идея</option><option>Запланировано</option><option>В работе</option><option>Готово</option><option>Опубликовано</option><option>Фактчекинг</option><option>Дизайн / монтаж</option><option>Согласование</option><option>Готово к публикации</option></select></label><label>Дата<input name="date" type="date" required></label><label>Ответственный<select name="assignee"></select></label></div><label>Сценарий или текст<textarea name="copy" rows="6" maxlength="8000"></textarea></label><details open><summary>Чек-лист подготовки</summary><div id="detailChecks"></div></details><details><summary>Прикреплённые референсы</summary><div id="detailReferences"></div></details><button class="submit-button">Сохранить изменения</button><small id="detailUpdated" class="quiet"></small><button type="button" class="text-action" id="archiveContent">Убрать из плана</button></form><section class="detail-section"><h2>Комментарии команды</h2><div id="commentList"></div><form id="commentForm" class="comment-form"><input id="commentInput" placeholder="Написать комментарий..." required maxlength="500"><button aria-label="Отправить комментарий">→</button></form></section></section>
+    <nav class="bottom-nav" aria-label="Навигация"><button class="nav-item active" data-go="home"><span>⌂</span><small>Главная</small></button><button class="nav-item" data-go="plan"><span>▦</span><small>Контент-план</small></button><button class="nav-item nav-add" id="quickAdd" aria-label="Создать"><span>＋</span></button><button class="nav-item" data-go="references"><span>▱</span><small>Библиотека</small></button><button class="nav-item" data-go="team"><span>♙</span><small>Команда</small></button></nav>
+    <div class="toast" id="toast" role="status"></div>
+    <dialog id="ideaDialog"><form method="dialog" id="ideaForm"><div class="dialog-grabber"></div><div class="dialog-heading"><div><div class="eyebrow">НОВАЯ КАРТОЧКА</div><h2>Добавить идею</h2></div><button type="button" class="close-button" data-close-dialog="ideaDialog" aria-label="Закрыть">×</button></div><label>О чём идея?<input id="ideaTitle" required minlength="2" maxlength="100" placeholder="Например: AI-агенты для небольших команд" /></label><label>Ссылка на источник <span class="optional">необязательно</span><input id="ideaSource" type="url" placeholder="https://" /></label><label>Направление<select id="ideaType"><option>Практика</option><option>Новость</option><option>Интервью</option><option>Карусель</option></select></label><button class="submit-button" value="default">Сохранить в идеи</button></form></dialog>
+    <dialog id="referenceDialog"><form method="dialog" id="referenceForm" class="reference-form"><div class="reference-form-top"><div class="reference-form-brand"><span class="reference-brand-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="m16 3 12 6.7-12 6.7L4 9.7 16 3Z"/><path d="m4 16 12 6.7L28 16M4 22.3 16 29l12-6.7"/></svg></span><span class="eyebrow">ОБЩАЯ БИБЛИОТЕКА</span></div><button type="button" class="reference-close" data-close-dialog="referenceDialog" aria-label="Закрыть">×</button></div><h2>Добавить референс</h2><div class="reference-fields"><label class="reference-field"><span class="reference-field-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="m10 13.5 4-4M7.2 14.7l-1.4 1.4a4 4 0 0 0 5.7 5.7l3-3a4 4 0 0 0 0-5.7M16.8 9.3l1.4-1.4a4 4 0 1 0-5.7-5.7l-3 3a4 4 0 0 0 0 5.7"/></svg></span><span class="reference-field-name">Ссылка</span><input id="referenceUrl" required type="url" placeholder="https://" /></label><label class="reference-field"><span class="reference-field-icon reference-letter-icon" aria-hidden="true">T</span><span class="reference-field-name">Название</span><input id="referenceTitle" maxlength="100" placeholder="Название материала" /></label><label class="reference-field reference-field-description"><span class="reference-field-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M6 3.5h8l5 5V21H6a2 2 0 0 1-2-2V5.5a2 2 0 0 1 2-2Z"/><path d="M14 3.5v5h5M8 13h8M8 17h8"/></svg></span><span class="reference-field-name">Описание</span><textarea id="referenceDescription" maxlength="500" rows="3" placeholder="Что стоит взять на заметку"></textarea></label><label class="reference-field"><span class="reference-field-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M7 4.5a1 1 0 0 1 1.5-.86l11 6.5a1 1 0 0 1 0 1.72l-11 6.5A1 1 0 0 1 7 17.5v-13Z"/></svg></span><span class="reference-field-name">Категория</span><select id="referenceType"><option>Видео</option><option>Посты</option><option>Статьи</option><option>Идеи</option><option>Другое</option></select></label></div><button class="submit-button" value="default">Сохранить</button></form></dialog>
+<dialog id="contentDialog"><form id="contentForm" class="editor-form"><div class="dialog-heading"><h2>Новая публикация</h2><button type="button" class="close-button" data-close-dialog="contentDialog" aria-label="Закрыть">×</button></div><label>Название<input name="title" required minlength="2" maxlength="120"></label><label>Описание идеи<textarea name="description" rows="2" maxlength="1000"></textarea></label><div class="form-grid"><label>Формат<select name="format"><option>Reels</option><option>Пост</option><option>Stories</option><option>Карусель</option></select></label><label>Дата<input name="date" type="date" required></label></div><label>Ответственный<select name="assignee"></select></label><details><summary>Добавить референсы</summary><div id="contentReferences"></div></details><button class="submit-button">Добавить в контент-план</button></form></dialog><dialog id="quickMenu"><div class="quick-actions"><button data-quick="reference">Добавить ссылку</button><button data-quick="idea">Добавить идею</button><button data-quick="content">Создать публикацию</button><button data-close-dialog="quickMenu">Отмена</button></div></dialog>
+  </main>
+</body>
+</html>
+

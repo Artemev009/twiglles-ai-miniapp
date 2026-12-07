@@ -1,0 +1,66 @@
+import assert from 'node:assert/strict';
+import { createFixture } from './workspace-fixture.mjs';
+import { createWorkspaceTransport, WorkspaceError } from '../public/miniapp/transport.js';
+
+const {sqlite,env,routes,health,authorization}=createFixture();
+sqlite.prepare("INSERT INTO members(id,name,role,status) VALUES ('3','Existing administrator','editor','approved')").run();
+async function call(id,body,expected=200){const req=new Request('https://test.local/api/state',{method:body?'POST':'GET',headers:{authorization:authorization(id),'content-type':'application/json'},body:body?JSON.stringify(body):undefined});const res=await routes[body?'POST':'GET'](req);const value=await res.json();assert.equal(res.status,expected,JSON.stringify(value));return value;}
+assert.equal((await routes.GET(new Request('https://test.local/api/state'))).status,401);
+assert.equal((await routes.GET(new Request('https://test.local/api/state',{headers:{authorization:authorization(1,1)}}))).status,401);
+for(const raw of ['null','[]','{broken'])assert.equal((await routes.POST(new Request('https://test.local/api/state',{method:'POST',headers:{authorization:authorization(1)},body:raw}))).status,400);
+const ownerState=await call(1);assert.equal(ownerState.member.role,'owner');assert.equal(ownerState.members.find(m=>m.id==='3').role,'admin');
+const joined=await call(2);assert.equal(joined.access,'approved');assert.equal(joined.member.role,'editor');
+await call(2,{action:'addIdea',body:{title:'Immediate access',type:'Практика',status:'На разбор'}});
+assert.equal((await call(3)).member.role,'admin');assert.equal((await call(3)).member.role,'admin');
+await call(2,{action:'approve',id:'3'},403);
+await call(1,{action:'revoke',id:'3'},403);
+await call(3,{action:'revoke',id:'1'},403);
+sqlite.prepare("INSERT INTO members(id,name,role,status) VALUES ('4','Old request','editor','pending')").run();
+assert.equal((await call(1)).members.find(m=>m.id==='4').status,'approved');
+assert.equal((await call(4)).access,'approved');
+const reference={action:'addReference',requestId:'test-reference-request-1',body:{url:'https://example.com',title:'',description:'',category:'Видео'}};
+const ref=await call(1,reference);
+assert.equal((await call(1,reference)).id,ref.id);
+assert.deepEqual((await Promise.all(Array.from({length:5},()=>call(1,reference)))).map(e=>e.id),Array(5).fill(ref.id));
+await call(2,{action:'deleteReference',entryId:ref.id,expectedRevision:1},403);
+const refEdit={action:'updateReference',requestId:'test-reference-update-1',entryId:ref.id,expectedRevision:1,body:{title:'Updated',description:'Shared description'}};
+await call(2,refEdit);assert.equal((await call(2,refEdit)).entry.body.revision,2);
+await call(2,{...refEdit,requestId:'test-stale-reference',body:{title:'Stale'}},409);
+const contentBody={title:'Publication',format:'Reels',type:'Идея',status:'Идея',date:'2026-12-07',assignee:'User 2',copy:'',referenceIds:[ref.id],checks:{script:false}};
+await call(1,{action:'addContent',body:{...contentBody,date:'2026-02-30'}},400);
+const content=await call(1,{action:'addContent',body:contentBody});
+const edit={action:'updateContent',requestId:'test-content-update-1',entryId:content.id,expectedRevision:1,body:{status:'Запланировано',date:'2026-12-08',copy:'Script',checks:{script:true},updatedBy:'Forged'}};
+await call(2,edit);assert.equal((await call(2,edit)).entry.body.revision,2);
+await call(1,{...edit,requestId:'test-stale-content',body:{copy:'Overwrite attempt'}},409);
+// Two edits read the same revision; exactly one atomic update may win.
+const race=await Promise.all([1,2].map(id=>routes.POST(new Request('https://test.local/api/state',{method:'POST',headers:{authorization:authorization(id)},body:JSON.stringify({action:'updateContent',entryId:content.id,expectedRevision:2,body:{description:`Edit ${id}`}})}))));
+assert.deepEqual(race.map(r=>r.status).sort(),[200,409]);
+await call(2,{action:'addComment',body:{contentId:content.id,text:'Team comment'}});
+await call(2,{action:'addComment',body:{contentId:999,text:'Orphan comment'}},404);
+const snapshot=await call(1),saved=snapshot.entries.find(e=>e.id===content.id);
+assert.equal(saved.body.copy,'Script');assert.deepEqual(saved.body.referenceIds,[ref.id]);assert.equal(saved.body.status,'Запланировано');assert.notEqual(saved.body.updatedBy,'Forged');
+assert.equal(snapshot.entries.find(e=>e.kind==='comment').body.contentId,content.id);
+await call(2,{action:'approve',id:'3'},403);
+await call(1,{action:'deleteReference',entryId:ref.id,expectedRevision:2});assert.ok(!(await call(1)).entries.some(e=>e.id===ref.id));
+assert.equal(sqlite.prepare('SELECT COUNT(*) AS n FROM entries WHERE id=?').get(ref.id).n,1);
+// Reading must not silently discard old publications when comments and ideas grow.
+for(let i=0;i<350;i++)sqlite.prepare("INSERT INTO entries(kind,body,created_by) VALUES ('idea',?,'1')").run(JSON.stringify({title:`Idea ${i}`,type:'Практика'}));
+sqlite.prepare("INSERT INTO entries(kind,body,created_by) VALUES ('idea','not-json','1')").run();
+assert.ok((await call(1)).entries.some(e=>e.id===content.id));
+// Real handler commits, but the client loses its first response. A retry is safe.
+let attempts=0;
+const transport=createWorkspaceTransport({auth:()=>authorization(1).slice(4),wait:async()=>{},fetcher:async(url,options)=>{attempts++;const response=await routes.POST(new Request('https://test.local'+url,options));if(attempts===1)throw new TypeError('Connection lost after commit');return response;}});
+const recovered=await transport('POST',{action:'addReference',requestId:'test-lost-response-1',body:reference.body});assert.equal(attempts,2);
+assert.equal(sqlite.prepare("SELECT COUNT(*) AS n FROM entries WHERE json_valid(body) AND json_extract(body,'$._requestId')='test-lost-response-1'").get().n,1);
+assert.ok(recovered.entry);
+let noRetry=0;const denied=createWorkspaceTransport({auth:()=>authorization(1).slice(4),wait:async()=>{},fetcher:async()=>{noRetry++;return Response.json({error:'Expired'},{status:401});}});
+await assert.rejects(denied(),e=>e instanceof WorkspaceError&&e.status===401);assert.equal(noRetry,1);
+let offlineCalls=0;const offline=createWorkspaceTransport({auth:()=>authorization(1).slice(4),wait:async()=>{},fetcher:async()=>{offlineCalls++;throw new TypeError('Offline');}});
+await assert.rejects(offline(),e=>e.status===0);assert.equal(offlineCalls,2);
+let timeouts=0;const timeout=createWorkspaceTransport({auth:()=>authorization(1).slice(4),timeoutMs:5,wait:async()=>{},fetcher:(url,{signal})=>new Promise((resolve,reject)=>{timeouts++;signal.addEventListener('abort',()=>reject(new DOMException('Aborted','AbortError')));})});
+await assert.rejects(timeout(),e=>e.status===0);assert.equal(timeouts,2);
+const invalid=createWorkspaceTransport({auth:()=>authorization(1).slice(4),wait:async()=>{},fetcher:async()=>new Response('<html>Unavailable</html>',{status:503})});await assert.rejects(invalid(),e=>e.status===503);
+assert.equal((await health.GET()).status,200);const original=env.DB;env.DB=null;assert.equal((await health.GET()).status,503);env.DB=original;
+await call(3,{action:'revoke',id:'2'});assert.equal((await call(2,null,403)).access,'blocked');await call(2,{action:'addIdea',body:{title:'Forbidden'}},403);
+await call(3,{action:'approve',id:'2'});assert.equal((await call(2)).access,'approved');
+sqlite.close();console.log('PASS: automatic Telegram membership, persistent configured admins, member/admin permissions, persistence beyond 300 records, atomic edit conflicts, safe retries, offline/timeouts, linked references/comments, and health readiness.');

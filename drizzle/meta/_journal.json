@@ -1,0 +1,13 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1796394335111,
+      "tag": "0000_solid_peter_parker",
+      "breakpoints": true
+    }
+  ]
+}
